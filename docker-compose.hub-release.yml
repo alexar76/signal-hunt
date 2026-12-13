@@ -1,0 +1,7 @@
+# Use last in COMPOSE_FILE for a verified local release. Omit the build-hub overlay.
+services:
+  hub:
+    # Host-specific edge files may also supply a build context.
+    build: !reset null
+    image: ${SIGNAL_HUNT_RELEASE_IMAGE:?Set SIGNAL_HUNT_RELEASE_IMAGE to the verified local Hub image}
+    pull_policy: never

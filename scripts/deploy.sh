@@ -70,6 +70,15 @@ fi
 
 COMPOSE=(docker compose --env-file "$ENV_FILE")
 
+# A stopped rollback can still have Compose labels. A second Hub would share
+# the live database and signing identity. Count stopped containers too and
+# let set -e abort on a failed inventory before any service is changed.
+HUB_IDS="$("${COMPOSE[@]}" ps --all --quiet hub)"
+if [[ "$HUB_IDS" == *$'\n'* ]]; then
+  echo "FATAL: Compose sees multiple Hub containers. Preserve the rollback and resolve ownership before deploying." >&2
+  exit 1
+fi
+
 # nginx-edge disables the caddy service via profiles; Caddy mode needs it up.
 EDGE_MODE=0
 case ":${COMPOSE_FILE}:" in
