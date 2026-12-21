@@ -86,6 +86,17 @@ CAPABILITIES = (
 )
 
 
+#: Sample requests a buyer might make that each capability answers, written by the publisher
+#: (aimarket-protocol spec §3.1 representative_queries): hubs rank search by them, ARD registries index by them.
+REPRESENTATIVE_QUERIES = {
+    "signal.case@v1": ["current Signal Hunt round", "today's federation telemetry puzzle", "get the active Signal Hunt case"],
+    "signal.evidence@v1": ["evidence for the Signal Hunt case", "telemetry clues for this round", "inspect Signal Hunt evidence"],
+    "signal.submit@v1": ["submit my Signal Hunt answer", "answer the current case", "send a solution to Signal Hunt"],
+    "signal.leaderboard@v1": ["Signal Hunt leaderboard", "who is winning Signal Hunt", "top players this round"],
+    "signal.heroes@v1": ["Signal Hunt heroes", "players who solved past cases", "hall of fame of Signal Hunt"],
+}
+
+
 def request_json(url: str, body: dict | None = None) -> tuple[dict, float]:
     encoded = json.dumps(body).encode() if body is not None else None
     request = urllib.request.Request(
@@ -152,6 +163,7 @@ def main() -> None:
                     publisher_id="signal-hunt-operator",
                     provider_pubkey=public_key,
                     is_demo=False,
+                    representative_queries=REPRESENTATIVE_QUERIES.get(capability_id, []),
                 )
             )
         print(
