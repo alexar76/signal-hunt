@@ -150,7 +150,7 @@ function EvidenceData({ evidence }: { evidence: Evidence }) {
 }
 
 export default function App() {
-  const initialLocale = ((localStorage.getItem('signal-hunt-locale') || navigator.language.slice(0, 2)) as Locale);
+  const initialLocale = ((localStorage.getItem('signal-hunt-locale') || 'en') as Locale);
   const [locale, setLocale] = useState<Locale>(languages.includes(initialLocale) ? initialLocale : 'en');
   const [session, setSession] = useState<{ token: string; handle: string } | null>(null);
   const [round, setRound] = useState<Round | null>(null);
