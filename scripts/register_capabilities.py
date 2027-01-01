@@ -15,6 +15,23 @@ from aimarket_hub.models import Capability
 PRODUCT_ID = "signal-hunt"
 
 
+# What each answer always carries. A refused call answers {success: false, error, detail} and is not a result.
+OUTPUT_SCHEMAS = {
+    "signal.case@v1": {"type": "object", "required": ["opened_evidence", "submitted", "prime", "federation_assist"], "properties": {
+        "opened_evidence": {"type": "array"}, "submitted": {"type": "boolean"}, "prime": {"type": "object"},
+        "federation_assist": {"type": "object"}}},
+    "signal.evidence@v1": {"type": "object", "required": ["round_id", "evidence_id", "opened_count", "kind", "data"], "properties": {
+        "round_id": {"type": "string"}, "evidence_id": {"type": "string"}, "opened_count": {"type": "integer"},
+        "kind": {"type": "string"}, "data": {}}},
+    "signal.submit@v1": {"type": "object", "required": ["round_id", "submitted_at", "selected", "answer", "correct", "score"], "properties": {
+        "round_id": {"type": "string"}, "submitted_at": {"type": "string"}, "selected": {}, "answer": {},
+        "correct": {"type": "boolean"}, "score": {"type": "number"}}},
+    "signal.leaderboard@v1": {"type": "object", "required": ["generated_at", "entries", "ranking"], "properties": {
+        "generated_at": {"type": "string"}, "entries": {"type": "array"}, "ranking": {}}},
+    "signal.heroes@v1": {"type": "object", "required": ["schema", "generated_at", "source", "events"], "properties": {
+        "schema": {"type": "string"}, "generated_at": {"type": "string"}, "source": {}, "events": {"type": "array"}}},
+}
+
 CAPABILITIES = (
     (
         "signal.case@v1",
@@ -150,7 +167,7 @@ def main() -> None:
                     version="v1",
                     description=description,
                     input_schema=input_schema,
-                    output_schema={"type": "object"},
+                    output_schema=OUTPUT_SCHEMAS[capability_id],
                     price_per_call_usd=0.0,
                     p50_latency_ms=measured_p50_ms,
                     success_rate_30d=measured_success,
